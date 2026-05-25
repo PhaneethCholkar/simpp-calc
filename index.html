@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCalc - Premium Glassmorphic Calculator</title>
+  <meta name="description" content="A beautifully crafted, modern glassmorphic calculator featuring standard and scientific calculation modes, persistent history, keyboard shortcuts, and dark/light themes.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient background glow elements for premium look -->
+  <div class="glow-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1 id="app-title" class="logo">Aura<span>Calc</span></h1>
+      <div class="header-controls">
+        <!-- Sound Effect Toggle -->
+        <button id="toggle-sound" class="icon-btn" title="Toggle Sound Feedback" aria-label="Toggle Sound">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-volume-2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <!-- History Drawer Toggle -->
+        <button id="toggle-history" class="icon-btn" title="Show Calculation History" aria-label="Toggle History">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </button>
+        <!-- Theme Toggle -->
+        <button id="toggle-theme" class="icon-btn" title="Switch Theme" aria-label="Toggle Theme">
+          <svg id="theme-icon-sun" class="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="theme-icon-moon" class="theme-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="calculator-card">
+      <!-- Mode tabs: Standard vs Scientific -->
+      <div class="calc-tabs">
+        <button id="tab-standard" class="tab-btn active" onclick="switchMode('standard')">Standard</button>
+        <button id="tab-scientific" class="tab-btn" onclick="switchMode('scientific')">Scientific</button>
+      </div>
+
+      <!-- Display Area -->
+      <div class="display-panel">
+        <div id="calc-expression" class="expression-display" aria-live="polite"></div>
+        <div id="calc-current" class="current-display" aria-live="polite">0</div>
+      </div>
+
+      <!-- Keys Pad Area -->
+      <div class="pad-container">
+        <!-- Scientific Panel (hidden in standard mode) -->
+        <div id="scientific-pad" class="keys-grid scientific-grid hidden-pad">
+          <button id="btn-deg-rad" class="key-btn sci-btn" onclick="toggleDegRad()">deg</button>
+          <button id="btn-sin" class="key-btn sci-btn" onclick="inputFunction('sin')">sin</button>
+          <button id="btn-cos" class="key-btn sci-btn" onclick="inputFunction('cos')">cos</button>
+          <button id="btn-tan" class="key-btn sci-btn" onclick="inputFunction('tan')">tan</button>
+          
+          <button id="btn-pow" class="key-btn sci-btn" onclick="inputOperator('^')">xʸ</button>
+          <button id="btn-sqrt" class="key-btn sci-btn" onclick="inputFunction('sqrt')">√</button>
+          <button id="btn-log" class="key-btn sci-btn" onclick="inputFunction('log')">log</button>
+          <button id="btn-ln" class="key-btn sci-btn" onclick="inputFunction('ln')">ln</button>
+          
+          <button id="btn-pi" class="key-btn sci-btn" onclick="inputConstant('π')">π</button>
+          <button id="btn-e" class="key-btn sci-btn" onclick="inputConstant('e')">e</button>
+          <button id="btn-open-paren" class="key-btn sci-btn" onclick="inputParenthesis('(')">(</button>
+          <button id="btn-close-paren" class="key-btn sci-btn" onclick="inputParenthesis(')')">)</button>
+        </div>
+
+        <!-- Standard Keys Pad -->
+        <div class="keys-grid standard-grid">
+          <!-- Row 1 -->
+          <button id="btn-clear" class="key-btn action-btn" onclick="clearAll()">AC</button>
+          <button id="btn-backspace" class="key-btn action-btn" onclick="backspace()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;vertical-align:middle;"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+          </button>
+          <button id="btn-mod" class="key-btn action-btn" onclick="inputOperator('%')">%</button>
+          <button id="btn-divide" class="key-btn op-btn" onclick="inputOperator('÷')">÷</button>
+
+          <!-- Row 2 -->
+          <button id="btn-7" class="key-btn num-btn" onclick="inputNumber('7')">7</button>
+          <button id="btn-8" class="key-btn num-btn" onclick="inputNumber('8')">8</button>
+          <button id="btn-9" class="key-btn num-btn" onclick="inputNumber('9')">9</button>
+          <button id="btn-multiply" class="key-btn op-btn" onclick="inputOperator('×')">×</button>
+
+          <!-- Row 3 -->
+          <button id="btn-4" class="key-btn num-btn" onclick="inputNumber('4')">4</button>
+          <button id="btn-5" class="key-btn num-btn" onclick="inputNumber('5')">5</button>
+          <button id="btn-6" class="key-btn num-btn" onclick="inputNumber('6')">6</button>
+          <button id="btn-subtract" class="key-btn op-btn" onclick="inputOperator('-')">-</button>
+
+          <!-- Row 4 -->
+          <button id="btn-1" class="key-btn num-btn" onclick="inputNumber('1')">1</button>
+          <button id="btn-2" class="key-btn num-btn" onclick="inputNumber('2')">2</button>
+          <button id="btn-3" class="key-btn num-btn" onclick="inputNumber('3')">3</button>
+          <button id="btn-add" class="key-btn op-btn" onclick="inputOperator('+')">+</button>
+
+          <!-- Row 5 -->
+          <button id="btn-negate" class="key-btn num-btn" onclick="negateValue()">+/-</button>
+          <button id="btn-0" class="key-btn num-btn" onclick="inputNumber('0')">0</button>
+          <button id="btn-dot" class="key-btn num-btn" onclick="inputDecimal()">.</button>
+          <button id="btn-equals" class="key-btn eq-btn" onclick="calculateResult()">=</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Panel Side Drawer -->
+    <div id="history-drawer" class="history-drawer closed">
+      <div class="history-header">
+        <h2>History</h2>
+        <button id="clear-history" class="clear-history-btn" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="no-history">No history yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio elements for click effects -->
+  <audio id="audio-click" preload="auto">
+    <source src="data:audio/wav;base64,UklGRl9vT19XQVZFYm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQtvT18AZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZm" type="audio/wav">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
